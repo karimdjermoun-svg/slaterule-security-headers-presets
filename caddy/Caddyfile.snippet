@@ -1,0 +1,16 @@
+# SlateRule Production Security Headers — Caddy v2
+# Import with: import slaterule_headers
+
+(slaterule_headers) {
+  header {
+    Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
+    Content-Security-Policy "default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"
+    X-Content-Type-Options "nosniff"
+    X-Frame-Options "DENY"
+    Referrer-Policy "strict-origin-when-cross-origin"
+    Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+    Cross-Origin-Opener-Policy "same-origin"
+    -Server
+    -X-Powered-By
+  }
+}
